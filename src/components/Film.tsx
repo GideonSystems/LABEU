@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { chapters } from '../data/content';
-import { ScrollTrigger } from '../lib/motion';
+import { ScrollTrigger, isTouch } from '../lib/motion';
 import { FilmRenderer, loadSources } from '../lib/filmCanvas';
 import s from './Film.module.css';
 
@@ -68,8 +68,14 @@ export default function Film({ reduced }: { reduced: boolean }) {
       srcs[0]?.warm();
     });
 
+    // No toque o scroll é nativo (sem Lenis): a imagem persegue a posição com uma interpolação
+    // curta, o que tira o tremido do dedo sem atrasar a leitura. No computador o Lenis já suaviza.
+    const ease = isTouch() ? 0.18 : 1;
+    let drawn = progress;
     const paint = () => {
-      renderer.render(progress, N);
+      drawn += (progress - drawn) * ease;
+      if (Math.abs(progress - drawn) < 0.0004) drawn = progress;
+      renderer.render(drawn, N);
       raf = visible ? requestAnimationFrame(paint) : 0;
     };
 
@@ -99,12 +105,19 @@ export default function Film({ reduced }: { reduced: boolean }) {
     });
     io.observe(section.current);
 
+    // A barra de endereço do celular muda só a altura: não realoca o canvas por isso.
+    let lastW = window.innerWidth;
     const onResize = () => {
+      if (isTouch() && window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
       renderer.resize();
       renderer.render(progress, N);
     };
     window.addEventListener('resize', onResize);
-    document.fonts?.ready.then(onResize);
+    document.fonts?.ready.then(() => {
+      renderer.resize();
+      renderer.render(drawn, N);
+    });
 
     return () => {
       disposed = true;

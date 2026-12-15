@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { gsap, ScrollTrigger, getLenis } from './motion';
+import { gsap, ScrollTrigger, getLenis, isTouch } from './motion';
 
 /**
  * Prende a seção na tela e converte a rolagem vertical em deslocamento horizontal da fileira:
@@ -13,6 +13,9 @@ export function useScrollRail(
   /** quantos px a fileira anda por px rolado */
   speed = 1,
 ) {
+  // No toque a fileira anda mais devagar (mais rolagem por card) e com leve suavização,
+  // para não grudar no dedo nem disparar com o embalo do scroll nativo.
+  const pace = isTouch() ? speed * 0.6 : speed;
   const st = useRef<ScrollTrigger | null>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   const [pinned, setPinned] = useState(false);
@@ -33,10 +36,10 @@ export function useScrollRail(
         scrollTrigger: {
           trigger: sec,
           pin: true,
-          scrub: true,
+          scrub: isTouch() ? 0.6 : true,
           // se a seção for mais alta que a tela, prende pelo pé para os textos dos cards ficarem visíveis
           start: () => (sec.offsetHeight > window.innerHeight ? 'bottom bottom' : 'top top'),
-          end: () => `+=${distance() / speed}`,
+          end: () => `+=${distance() / pace}`,
           invalidateOnRefresh: true,
           anticipatePin: 1,
           onUpdate: (self) => {
@@ -66,7 +69,7 @@ export function useScrollRail(
       st.current = null;
       setPinned(false);
     };
-  }, [section, rail, enabled, speed]);
+  }, [section, rail, enabled, pace]);
 
   const step = useCallback(
     (dir: 1 | -1 | 'start' | 'end') => {
@@ -77,7 +80,7 @@ export function useScrollRail(
       const t = st.current;
       if (t) {
         const to =
-          dir === 'start' ? t.start : dir === 'end' ? t.end : Math.min(t.end, Math.max(t.start, window.scrollY + (dir * w) / speed));
+          dir === 'start' ? t.start : dir === 'end' ? t.end : Math.min(t.end, Math.max(t.start, window.scrollY + (dir * w) / pace));
         const lenis = getLenis();
         if (lenis) lenis.scrollTo(to, { duration: 0.9 });
         else window.scrollTo({ top: to });
@@ -87,7 +90,7 @@ export function useScrollRail(
       else if (dir === 'end') el.scrollTo({ left: el.scrollWidth });
       else el.scrollBy({ left: dir * w });
     },
-    [rail, speed],
+    [rail, pace],
   );
 
   // modo nativo: bordas pela posição da rolagem lateral

@@ -68,6 +68,16 @@ export default function LogoSeal({ className = '' }: { className?: string }) {
     ry.set(0);
   };
 
+  // Cada letra que termina a entrada perde a animação e fica no estado final. Animação
+  // terminada com fill "forwards" mantém uma camada no compositor para sempre: eram 61,
+  // reenviadas a cada quadro, o que deixava o scroll do celular travado.
+  const settle = (e: React.AnimationEvent<SVGSVGElement>) => {
+    const el = e.target as SVGElement;
+    if (el.tagName !== 'tspan') return;
+    el.style.opacity = '1';
+    el.style.animation = 'none';
+  };
+
   const T = (delay: number, duration = 1) => (reduced ? { duration: 0 } : { delay, duration, ease });
   const chars = [...TOP_TEXT];
   const bottom = [...BOTTOM_TEXT];
@@ -94,7 +104,7 @@ export default function LogoSeal({ className = '' }: { className?: string }) {
 
       {/* inclinação 3D num invólucro: o selo (com sombra) e o reflexo giram juntos */}
       <motion.div key={`seal-${run}`} className={s.tilt} style={{ rotateX: tiltX, rotateY: tiltY }}>
-      <svg viewBox="0 0 600 600" className={s.svg} aria-hidden="true">
+      <svg viewBox="0 0 600 600" className={s.svg} aria-hidden="true" onAnimationEnd={settle}>
         <defs>
           <linearGradient id="seal-gold" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#7d5a1e" />

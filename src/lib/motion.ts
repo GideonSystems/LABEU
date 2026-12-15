@@ -5,6 +5,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Celular/tablet (iOS e Android): dedo como ponteiro principal. */
+export const isTouch = () => typeof window !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+
+// A barra de endereço do iOS/Android some e volta durante o scroll e dispara resize.
+// Sem isto, cada vez recalcula todos os gatilhos e a página dá trancos.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 /**
  * Decisão do projeto: a experiência é sempre completa, no celular e no computador,
  * mesmo com "reduzir movimento" ligado no sistema.
