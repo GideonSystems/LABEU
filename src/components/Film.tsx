@@ -46,6 +46,7 @@ export default function Film({ reduced }: { reduced: boolean }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const fills = useRef<(HTMLSpanElement | null)[]>([]);
+  const row = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
   const [active, setActive] = useState(false);
 
@@ -74,6 +75,12 @@ export default function Film({ reduced }: { reduced: boolean }) {
     let drawn = progress;
     const paint = () => {
       drawn += (progress - drawn) * ease;
+      if (mobile) {
+        // onde começa o card do capítulo: o anel se encaixa acima dele
+        const card = row.current?.lastElementChild as HTMLElement | null;
+        const stage = section.current?.firstElementChild as HTMLElement | null;
+        if (card && stage) renderer.band = card.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+      }
       if (Math.abs(progress - drawn) < 0.0004) drawn = progress;
       renderer.render(drawn, N);
       raf = visible ? requestAnimationFrame(paint) : 0;
@@ -139,7 +146,7 @@ export default function Film({ reduced }: { reduced: boolean }) {
         <div className={`wrap ${s.overlay}`}>
           <h2 id="film-title" className="sr-only">A história da LABEU em seis capítulos</h2>
 
-          <div className={s.chapterRow}>
+          <div className={s.chapterRow} ref={row}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={chapter}

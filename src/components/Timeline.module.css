@@ -188,24 +188,39 @@
   }
 }
 @media (max-width: 640px) {
+  /* Celular: cards grandes (até 84% da largura), imagem 4:3, sempre cabendo na altura visível.
+     O cabeçalho encolhe enquanto a seção está presa para o espaço ir para os cards. */
   .section[data-pinned] {
     padding-top: 4.75rem;
   }
-  .section[data-pinned] .title {
-    font-size: 1.2rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .section[data-pinned] .head h2 {
+    font-size: clamp(1.6rem, 7.4vw, 2.1rem);
+    white-space: nowrap;
   }
   .section[data-pinned] .arrows {
     display: none;
   }
   .section[data-pinned] .head p {
-    font-size: var(--t-sm);
+    display: none;
   }
   .section[data-pinned] .rail {
-    grid-auto-columns: clamp(10rem, calc((100svh - 40rem) * 0.8), 15rem);
+    margin-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    gap: 1rem;
+    grid-auto-columns: min(84vw, max(62vw, calc((100svh - 25.5rem) * 1.333)));
+  }
+  .section[data-pinned] .media > :first-child {
+    aspect-ratio: 4 / 3;
+  }
+  .section[data-pinned] .date {
+    font-size: 1.2rem;
+  }
+  .section[data-pinned] .title {
+    font-size: 1.45rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .section[data-pinned] .detail {
     -webkit-line-clamp: 2;

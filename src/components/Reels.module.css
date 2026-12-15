@@ -156,16 +156,38 @@
   grid-auto-columns: clamp(9.5rem, calc((100svh - 25rem) * 0.5625), 15rem);
 }
 @media (max-width: 640px) {
+  /* Celular: janelas grandes (até 76% da largura) em arco 3:4, sempre cabendo na altura visível. */
   .section[data-pinned] {
     padding-top: 4.75rem;
+  }
+  .section[data-pinned] .head h2 {
+    font-size: clamp(2rem, 9vw, 2.5rem);
   }
   .section[data-pinned] .arrows {
     display: none;
   }
   .section[data-pinned] .head p {
     font-size: var(--t-sm);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .section[data-pinned] .rail {
-    grid-auto-columns: clamp(8.5rem, calc((100svh - 31rem) * 0.5625), 12rem);
+    margin-top: 1rem;
+    gap: 0.9rem;
+    grid-auto-columns: min(76vw, calc((100svh - 22rem) * 0.75));
+  }
+  .section[data-pinned] .media > :first-child {
+    aspect-ratio: 3 / 4;
+  }
+  .section[data-pinned] .play {
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+  }
+  .section[data-pinned] .title {
+    font-size: var(--t-md, 1.05rem);
+    -webkit-line-clamp: 2;
   }
 }

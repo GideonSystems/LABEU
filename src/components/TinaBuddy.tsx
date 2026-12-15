@@ -23,7 +23,9 @@ import s from './TinaBuddy.module.css';
 const SECTION_TIPS: Record<string, string> = {
   topo: 'Oi! Eu sou a Tina Etlas, mascote da LABEU.',
   historia: 'Role devagar: a história da liga tem seis capítulos.',
-  eventos: 'Use as setas para passear pelos eventos.',
+  eventos: typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
+    ? 'Continue rolando: os eventos passam de lado.'
+    : 'Use as setas para passear pelos eventos.',
   destaques: 'Escolha um destaque e eu filtro o arquivo pra você.',
   ciencia: 'Técnica explicada, Ativo da semana, Papers... ciência no feed!',
   arquivo: 'São 229 publicações. Experimente buscar "toxina".',

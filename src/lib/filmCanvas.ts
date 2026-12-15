@@ -191,6 +191,9 @@ export class FilmRenderer {
   private drops: Drop[];
   sources: (Source | null)[] = [];
   labels: string[] = [];
+  /** No celular: topo do card do capítulo (px da tela). O anel ocupa o espaço acima dele. */
+  band: number | null = null;
+  private bandShown: number | null = null;
 
   constructor(private canvas: HTMLCanvasElement, private mobile: boolean) {
     this.ctx = canvas.getContext('2d', { alpha: false })!;
@@ -219,8 +222,13 @@ export class FilmRenderer {
   private geometry() {
     const { w, h } = this;
     if (w < 768) {
-      const R = Math.min(w * 0.33, h * 0.17);
-      return { cx: w * 0.5, cy: h * 0.27, R };
+      // Anel centrado no vão entre o menu e o card, acompanhando (suave) a altura do card.
+      const target = this.band ?? h * 0.48;
+      this.bandShown = this.bandShown === null ? target : this.bandShown + (target - this.bandShown) * 0.14;
+      const top = 76;
+      const space = Math.max(120, this.bandShown - top - 10);
+      const R = Math.min(w * 0.34, space / 2 / 1.24);
+      return { cx: w * 0.5, cy: top + space / 2, R };
     }
     const R = Math.min(w * 0.2, h * 0.32);
     return { cx: w * 0.69, cy: h * 0.52, R };

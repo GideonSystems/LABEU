@@ -48,6 +48,27 @@ export default function LogoSeal({ className = '' }: { className?: string }) {
     return () => io.disconnect();
   }, [reduced]);
 
+  // O texto de cima precisa caber exatamente no arco de 262°. O Safari ignora textLength
+  // dentro de textPath, então medimos o texto já com a fonte carregada e ajustamos o corpo.
+  const ring = useRef<SVGTextElement>(null);
+  const [ringSize, setRingSize] = useState(30);
+  useEffect(() => {
+    let alive = true;
+    const fit = () => {
+      const el = ring.current;
+      if (!el || !alive) return;
+      const natural = el.getComputedTextLength() / ringSize; // comprimento por unidade de corpo
+      if (natural > 0) setRingSize(Math.min(34, Math.max(20, topArcLen / natural)));
+    };
+    document.fonts?.ready.then(fit);
+    fit();
+    return () => {
+      alive = false;
+    };
+    // mede uma vez por montagem; ringSize atual entra só como referência da medida
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run]);
+
   // anel de marca gira com o scroll
   const { scrollY } = useScroll();
   const spin = useTransform(scrollY, [0, 1400], [0, 240]);
@@ -162,8 +183,8 @@ export default function LogoSeal({ className = '' }: { className?: string }) {
         </g>
 
         {/* texto circular, letra a letra */}
-        <text className={s.ringText} fontSize={30}>
-          <textPath href="#seal-top" startOffset="50%" textAnchor="middle" textLength={topArcLen} lengthAdjust="spacing">
+        <text ref={ring} className={s.ringText} fontSize={ringSize}>
+          <textPath href="#seal-top" startOffset="50%" textAnchor="middle">
             {chars.map((c, i) => (
               <tspan key={i} className={s.char} style={{ animationDelay: `${1.0 + i * 0.022}s` }}>
                 {c}
