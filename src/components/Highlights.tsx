@@ -1,11 +1,11 @@
 import { motion } from 'motion/react';
 import { highlights } from '../data/content';
-import { posts, fold } from '../lib/posts';
+import { fold, foldedCaptions } from '../lib/posts';
 import s from './Highlights.module.css';
 
 const counted = highlights.map((h) => ({
   ...h,
-  count: posts.filter((p) => fold(p.caption).includes(fold(h.query))).length,
+  count: foldedCaptions.filter((c) => c.includes(fold(h.query))).length,
 }));
 
 export default function Highlights({ onPick }: { onPick: (q: string) => void }) {

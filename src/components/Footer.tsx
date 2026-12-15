@@ -5,7 +5,7 @@ export default function Footer() {
     <footer style={{ background: 'var(--ink)', color: 'var(--cream)', padding: '3rem 0' }}>
       <div className="wrap" style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <img src="/media/logo.png" alt="" width={56} height={56} style={{ borderRadius: '50%', background: '#fff' }} />
+          <img src="/media/logo-128.webp" alt="" width={56} height={56} style={{ borderRadius: '50%', background: '#fff' }} />
           <p>
             <strong style={{ fontFamily: 'var(--f-display)', fontSize: '1.6rem', letterSpacing: '.02em' }}>LABEU</strong>
             <br />

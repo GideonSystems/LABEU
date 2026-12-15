@@ -132,17 +132,18 @@ export const directorates = ['Científico', 'Marketing', 'Comunicação', 'Acad�
 /**
  * Certificados: pastas públicas no Google Drive divulgadas no destaque "Certificados" do perfil.
  * Nomes conferidos no título de cada pasta e nos slides do destaque. Mais recentes primeiro.
+ * art: a arte do slide correspondente no destaque (recortada, sem a interface do Instagram).
  */
 const drive = (id: string) => `https://drive.google.com/drive/folders/${id}`;
 export const certificates = [
-  { title: 'Workshop de Toxina Botulínica', kind: 'Workshop', url: drive('1U9iGCRkGgFU6FOnXjR3KAGmvSsyYnMNY') },
-  { title: 'Workshop de Preenchimento Labial', kind: 'Turma de 05/11/2026', url: drive('1HELwgyigfzxnVWWG5inGUQrhJgwfGasr') },
-  { title: 'Do braço ao biológico: a hematologia por trás do PRP', kind: 'Palestra', url: drive('1yBBRv1-0nuKN_p2o84a4XdR_S5J-20E1') },
-  { title: '4ª Aula Introdutória', kind: 'Aula introdutória', url: drive('1HsMY7Cnyp_Klu4pkuq8kJgvcZwWDfdAK') },
-  { title: 'Workshop de Preenchimento Labial', kind: 'Turma de 22/10/2026', url: drive('1wVtY4lHN8oWsxM2f--nPRgv4UuCSxVLq') },
-  { title: 'Workshop de Microagulhamento', kind: 'Workshop', url: drive('1o7uqqLquTgJTq2nHgZa_qFPqUM0JJN9Y') },
-  { title: '3ª Aula Introdutória', kind: 'Campus Caxias', url: drive('1BOPcy5ZUow_hr_eVfYskhfZA9qpzvHfX') },
-  { title: '3ª Aula Introdutória', kind: 'Campus Nova Iguaçu', url: drive('1Lol1GmOQVVS2h33A26ke7nzMZmuAXMUi') },
-  { title: 'Curso de Férias: Gerenciamento de pele', kind: 'LABEU x IBERC', url: drive('1fYK9OELqKnlB1pxo1K02FdOsCUotVLvR') },
-  { title: 'Curso de Férias: Preenchimento labial', kind: 'LABEU x IBERC', url: drive('15b20i6qEdchLhA8I0oqyX1RiDQZqa_UC') },
+  { title: 'Workshop de Toxina Botulínica', kind: 'Workshop', url: drive('1U9iGCRkGgFU6FOnXjR3KAGmvSsyYnMNY'), art: '/media/certs/toxina.webp' },
+  { title: 'Workshop de Preenchimento Labial', kind: 'Turma de 05/11/2026', url: drive('1HELwgyigfzxnVWWG5inGUQrhJgwfGasr'), art: '/media/certs/labial-0511.webp' },
+  { title: 'Do braço ao biológico: a hematologia por trás do PRP', kind: 'Palestra', url: drive('1yBBRv1-0nuKN_p2o84a4XdR_S5J-20E1'), art: '/media/certs/prp.webp' },
+  { title: '4ª Aula Introdutória', kind: 'Aula introdutória', url: drive('1HsMY7Cnyp_Klu4pkuq8kJgvcZwWDfdAK'), art: '/media/certs/aula4.webp' },
+  { title: 'Workshop de Preenchimento Labial', kind: 'Turma de 22/10/2026', url: drive('1wVtY4lHN8oWsxM2f--nPRgv4UuCSxVLq'), art: '/media/certs/labial-2210.webp' },
+  { title: 'Workshop de Microagulhamento', kind: 'Workshop', url: drive('1o7uqqLquTgJTq2nHgZa_qFPqUM0JJN9Y'), art: '/media/certs/micro.webp' },
+  { title: '3ª Aula Introdutória', kind: 'Campus Caxias', url: drive('1BOPcy5ZUow_hr_eVfYskhfZA9qpzvHfX'), art: '/media/certs/aula3-caxias.webp' },
+  { title: '3ª Aula Introdutória', kind: 'Campus Nova Iguaçu', url: drive('1Lol1GmOQVVS2h33A26ke7nzMZmuAXMUi'), art: '/media/certs/aula3-nova-iguacu.webp' },
+  { title: 'Curso de Férias: Gerenciamento de pele', kind: 'LABEU x IBERC', url: drive('1fYK9OELqKnlB1pxo1K02FdOsCUotVLvR'), art: '/media/certs/ferias-pele.webp' },
+  { title: 'Curso de Férias: Preenchimento labial', kind: 'LABEU x IBERC', url: drive('15b20i6qEdchLhA8I0oqyX1RiDQZqa_UC'), art: '/media/certs/ferias-labial.webp' },
 ];

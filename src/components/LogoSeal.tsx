@@ -92,13 +92,9 @@ export default function LogoSeal({ className = '' }: { className?: string }) {
         aria-hidden="true"
       />
 
-      <motion.svg
-        key={`seal-${run}`}
-        viewBox="0 0 600 600"
-        className={s.svg}
-        style={{ rotateX: tiltX, rotateY: tiltY }}
-        aria-hidden="true"
-      >
+      {/* inclinação 3D num invólucro: o selo (com sombra) e o reflexo giram juntos */}
+      <motion.div key={`seal-${run}`} className={s.tilt} style={{ rotateX: tiltX, rotateY: tiltY }}>
+      <svg viewBox="0 0 600 600" className={s.svg} aria-hidden="true">
         <defs>
           <linearGradient id="seal-gold" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#7d5a1e" />
@@ -106,11 +102,6 @@ export default function LogoSeal({ className = '' }: { className?: string }) {
             <stop offset="0.5" stopColor="#f5e1a0" />
             <stop offset="0.72" stopColor="#b48a3c" />
             <stop offset="1" stopColor="#6f4f18" />
-          </linearGradient>
-          <linearGradient id="seal-shine" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#fff" stopOpacity="0.95" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
           </linearGradient>
           <path id="seal-top" d={topArc} />
           <path id="seal-bottom" d={bottomArc} />
@@ -142,10 +133,6 @@ export default function LogoSeal({ className = '' }: { className?: string }) {
           animate={{ pathLength: 1 }}
           transition={T(0.15, 1.5)}
         />
-        {/* reflexo que percorre o aro */}
-        <g className={s.shine}>
-          <circle cx={C} cy={C} r={268} fill="none" stroke="url(#seal-shine)" strokeWidth={11} strokeDasharray="120 1564" />
-        </g>
 
         {/* silhueta: contorno traçado, depois preenchida */}
         <g transform="translate(212 81) scale(0.25)">
@@ -185,7 +172,20 @@ export default function LogoSeal({ className = '' }: { className?: string }) {
             ))}
           </textPath>
         </text>
-      </motion.svg>
+      </svg>
+
+      {/* reflexo que percorre o aro: camada própria, a GPU gira sem repintar o selo e a sombra */}
+      <svg viewBox="0 0 600 600" className={s.shine} aria-hidden="true">
+        <defs>
+          <linearGradient id="seal-shine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <circle cx={C} cy={C} r={268} fill="none" stroke="url(#seal-shine)" strokeWidth={11} strokeDasharray="120 1564" />
+      </svg>
+      </motion.div>
     </div>
   );
 }

@@ -30,7 +30,7 @@ export default function Nav() {
   return (
     <header className={`${s.bar} ${solid ? s.shown : ''}`}>
       <a href="#topo" className={s.brand} onClick={go('topo')} aria-label="LABEU, voltar ao início">
-        <img src="/media/logo.png" alt="" width={40} height={40} />
+        <img src="/media/logo-128.webp" alt="" width={40} height={40} />
         <span>LABEU</span>
       </a>
       <nav aria-label="Seções">

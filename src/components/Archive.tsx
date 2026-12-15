@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState, useId, useDeferredValue } from 'react';
 import { usePlayerClick } from '../lib/player';
-import { posts, formatDate, fold, type Post } from '../lib/posts';
+import { posts, formatDate, fold, foldedCaptions, type Post } from '../lib/posts';
 import Thumb from './Thumb';
 import s from './Archive.module.css';
 
 const PAGE = 24;
 const years = [...new Set(posts.map((p) => p.date.slice(0, 4)))].sort();
 const categories = ['evento', 'aula', 'workshop', 'ciência', 'skincare', 'comunidade', 'institucional'] as const;
-const index = posts.map((p) => fold(`${p.title} ${p.caption} ${p.tags.join(' ')}`));
+const index = posts.map((p, i) => `${fold(p.title)} ${foldedCaptions[i]} ${fold(p.tags.join(' '))}`);
 
 type TypeFilter = 'all' | 'post' | 'reel';
 

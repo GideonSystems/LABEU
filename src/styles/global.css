@@ -15,9 +15,9 @@
   --gild: linear-gradient(90deg, #8c6a2f, #e9d3a0, #b08a4a);
 
   /* tipo */
-  --f-display: 'Bodoni Moda', 'Didot', Georgia, serif;
-  --f-serif: 'Bodoni Moda', 'Didot', Georgia, serif;
-  --f-body: 'Figtree', system-ui, sans-serif;
+  --f-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', Georgia, serif;
+  --f-serif: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', Georgia, serif;
+  --f-body: 'Figtree Variable', 'Figtree', system-ui, sans-serif;
 
   --t-xs: 0.8125rem;
   --t-sm: 0.9375rem;
@@ -203,3 +203,9 @@ p {
   border-radius: 999px;
 }
 
+
+/* Animações em loop ficam paradas enquanto a seção está fora da tela (ver lib/pauseOffscreen.ts). */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}

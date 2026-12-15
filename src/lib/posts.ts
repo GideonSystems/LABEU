@@ -21,3 +21,6 @@ export const formatDate = (iso: string) => fmt.format(new Date(iso + 'T00:00:00Z
 
 /** Normaliza para busca sem acento e sem caixa. */
 export const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+/** Legendas já normalizadas, calculadas uma única vez e reaproveitadas por Destaques e Arquivo. */
+export const foldedCaptions = posts.map((p) => fold(p.caption));
