@@ -1,0 +1,34 @@
+.img,
+.fallback {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.9rem;
+}
+.fallback {
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  color: var(--ink);
+  overflow: hidden;
+}
+.fallback span {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.v0 {
+  background: linear-gradient(160deg, #fbd0b0, #f4731b);
+}
+.v1 {
+  background: linear-gradient(160deg, #fbd3e2, #ec4c8a);
+}
+.v2 {
+  background: linear-gradient(160deg, #fde6d6, #f7a35c 55%, #ec4c8a);
+}

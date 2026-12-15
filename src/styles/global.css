@@ -1,0 +1,205 @@
+:root {
+  /* cor */
+  --cream: #fbf4f0;
+  --blush: #f4dcdc;
+  --ink: #2e1621;
+  --ink-soft: #6b5059;
+  --orange: #e58a62;
+  --pink: #d4648c;
+  --pink-deep: #a8325e; /* rosa para texto pequeno (AA sobre creme) */
+  --gold: #b08a4a; /* o anel dourado do selo */
+  --nude: #ebcdbe;
+  --line: color-mix(in srgb, var(--gold) 45%, transparent); /* fio fino dourado */
+  --porcelain: #fffaf7;
+  --brand: linear-gradient(100deg, #ecc3b0, #e2a3b4);
+  --gild: linear-gradient(90deg, #8c6a2f, #e9d3a0, #b08a4a);
+
+  /* tipo */
+  --f-display: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --f-serif: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --f-body: 'Figtree', system-ui, sans-serif;
+
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.3125rem;
+  --t-xl: clamp(1.75rem, 3.2vw, 2.5rem);
+  --t-2xl: clamp(2.75rem, 7vw, 5.5rem);
+
+  /* espaço */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(5rem, 12vw, 10rem);
+  --max: 1360px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* impede que algo largo (letreiro inclinado) alargue a área de layout no celular */
+html {
+  overflow-x: clip;
+}
+
+img,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--blush);
+  color: var(--ink);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Títulos de seção: Bodoni de alto contraste, com a segunda parte em itálico */
+.display {
+  font-family: var(--f-display);
+  font-weight: 450;
+  font-optical-sizing: auto;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-size: var(--t-2xl);
+}
+.display em {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  font-size: var(--t-lg);
+  line-height: 1.5;
+  max-width: 36ch;
+  color: var(--ink-soft);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--porcelain);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+}
+.btn:hover {
+  background: transparent;
+  color: var(--ink);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+/* Placeholder de mídia: visível de propósito */
+.placeholder-tag {
+  font-family: var(--f-body);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+

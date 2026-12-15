@@ -1,0 +1,101 @@
+.section {
+  padding-block: var(--section);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.head {
+  position: sticky;
+  top: 6rem;
+}
+.head :global(.lede) {
+  margin-top: 1.25rem;
+}
+.rules {
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.25rem 1rem 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--blush);
+  font-size: var(--t-sm);
+  display: grid;
+  gap: 0.4rem;
+  max-width: 34rem;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title go' 'kind go';
+  gap: 0.15rem 1rem;
+  align-items: center;
+  padding: 1.1rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: background 0.2s, padding 0.3s var(--ease-out);
+}
+.item:hover {
+  background: color-mix(in srgb, var(--pink) 10%, transparent);
+  padding-left: 0.9rem;
+}
+.title {
+  grid-area: title;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1;
+}
+.kind {
+  grid-area: kind;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--pink-deep);
+}
+.go {
+  grid-area: go;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  white-space: nowrap;
+}
+.go svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .head {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .item {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'title' 'kind' 'go';
+  }
+  .go {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+}
